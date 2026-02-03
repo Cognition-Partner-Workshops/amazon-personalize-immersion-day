@@ -1,0 +1,126 @@
+{
+  "datasetGroup": {
+    "serviceConfig": {
+      "name": "personalize-immersion-day-retail-minimal",
+      "domain": "ECOMMERCE"
+    }
+  },
+  "datasets": {
+    "interactions": {
+      "dataset": {
+        "serviceConfig": {
+          "name": "workshop_retail_interactions_minimal"
+        }
+      },
+      "schema": {
+        "serviceConfig": {
+          "name": "workshop_retail_interactions_schema_minimal",
+          "domain": "ECOMMERCE",
+          "schema": {
+            "type": "record",
+            "name": "interactions",
+            "namespace": "com.amazonaws.personalize.schema",
+            "fields": [
+              {
+                "name": "ITEM_ID",
+                "type": "string"
+              },
+              {
+                "name": "USER_ID",
+                "type": "string"
+              },
+              {
+                "name": "TIMESTAMP",
+                "type": "long"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "users": {
+      "dataset": {
+        "serviceConfig": {
+          "name": "workshop_retail_users_minimal"
+        }
+      },
+      "schema": {
+        "serviceConfig": {
+          "name": "workshop_retail_users_schema_minimal",
+          "domain": "ECOMMERCE",
+          "schema": {
+            "type": "record",
+            "name": "users",
+            "namespace": "com.amazonaws.personalize.schema",
+            "fields": [
+              {
+                "name": "USER_ID",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "items": {
+      "dataset": {
+        "serviceConfig": {
+          "name": "workshop_retail_items_minimal"
+        }
+      },
+      "schema": {
+        "serviceConfig": {
+          "name": "workshop_retail_items_schema_minimal",
+          "domain": "ECOMMERCE",
+          "schema": {
+            "type": "record",
+            "name": "items",
+            "namespace": "com.amazonaws.personalize.schema",
+            "fields": [
+              {
+                "name": "ITEM_ID",
+                "type": "string"
+              },
+              {
+                "name": "PRICE",
+                "type": "float"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "recommenders": [
+    {
+      "serviceConfig": {
+        "name": "workshop_viewed_x_also_viewed_minimal",
+        "recipeArn": "arn:aws:personalize:::recipe/aws-ecomm-customers-who-viewed-x-also-viewed"
+      }
+    },
+    {
+      "serviceConfig": {
+        "name": "workshop_recommended_for_you_minimal",
+        "recipeArn": "arn:aws:personalize:::recipe/aws-ecomm-recommended-for-you"
+      }
+    }
+  ],
+  "solutions": [
+    {
+      "serviceConfig": {
+
+        "name": "workshop_personalized_ranking_retail_minimal",
+        "recipeArn": "arn:aws:personalize:::recipe/aws-personalized-ranking"
+      },
+      "campaigns": [
+        {
+          "serviceConfig": {
+
+            "name": "workshop_personalized_ranking_retail_campaign_minimal",
+            "minProvisionedTPS": 1
+          }
+        }
+      ]
+    }
+  ]
+}
