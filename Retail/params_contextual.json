@@ -1,0 +1,167 @@
+{
+  "datasetGroup": {
+    "serviceConfig": {
+      "name": "personalize-immersion-day-retail-contextual",
+      "domain": "ECOMMERCE"
+    }
+  },
+  "datasets": {
+    "interactions": {
+      "dataset": {
+        "serviceConfig": {
+          "name": "workshop_retail_interactions_contextual"
+        }
+      },
+      "schema": {
+        "serviceConfig": {
+          "name": "workshop_retail_interactions_schema_contextual",
+          "domain": "ECOMMERCE",
+          "schema": {
+            "type": "record",
+            "name": "interactions",
+            "namespace": "com.amazonaws.personalize.schema",
+            "fields": [
+              {
+                "name": "ITEM_ID",
+                "type": "string"
+              },
+              {
+                "name": "USER_ID",
+                "type": "string"
+              },
+              {
+                "name": "EVENT_TYPE",
+                "type": "string"
+              },
+              {
+                "name": "TIMESTAMP",
+                "type": "long"
+              },
+              {
+                "name": "DEVICE",
+                "type": "string",
+                "categorical": true
+              },
+              {
+                "name": "CHANNEL",
+                "type": "string",
+                "categorical": true
+              },
+              {
+                "name": "RECOMMENDATION_ID",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "users": {
+      "dataset": {
+        "serviceConfig": {
+          "name": "workshop_retail_users_contextual"
+        }
+      },
+      "schema": {
+        "serviceConfig": {
+          "name": "workshop_retail_users_schema_contextual",
+          "domain": "ECOMMERCE",
+          "schema": {
+            "type": "record",
+            "name": "users",
+            "namespace": "com.amazonaws.personalize.schema",
+            "fields": [
+              {
+                "name": "USER_ID",
+                "type": "string"
+              },
+              {
+                "name": "USER_SEGMENT",
+                "type": "string",
+                "categorical": true
+              },
+              {
+                "name": "PREFERRED_CATEGORY",
+                "type": "string",
+                "categorical": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "items": {
+      "dataset": {
+        "serviceConfig": {
+          "name": "workshop_retail_items_contextual"
+        }
+      },
+      "schema": {
+        "serviceConfig": {
+          "name": "workshop_retail_items_schema_contextual",
+          "domain": "ECOMMERCE",
+          "schema": {
+            "type": "record",
+            "name": "items",
+            "namespace": "com.amazonaws.personalize.schema",
+            "fields": [
+              {
+                "name": "ITEM_ID",
+                "type": "string"
+              },
+              {
+                "name": "PRICE",
+                "type": "float"
+              },
+              {
+                "name": "CATEGORY_L1",
+                "type": "string",
+                "categorical": true
+              },
+              {
+                "name": "PROMOTION_FLAG",
+                "type": "string",
+                "categorical": true
+              },
+              {
+                "name": "SEASONALITY",
+                "type": "string",
+                "categorical": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "recommenders": [
+    {
+      "serviceConfig": {
+        "name": "workshop_viewed_x_also_viewed_contextual",
+        "recipeArn": "arn:aws:personalize:::recipe/aws-ecomm-customers-who-viewed-x-also-viewed"
+      }
+    },
+    {
+      "serviceConfig": {
+        "name": "workshop_recommended_for_you_contextual",
+        "recipeArn": "arn:aws:personalize:::recipe/aws-ecomm-recommended-for-you"
+      }
+    }
+  ],
+  "solutions": [
+    {
+      "serviceConfig": {
+        "name": "workshop_personalized_ranking_retail_contextual",
+        "recipeArn": "arn:aws:personalize:::recipe/aws-personalized-ranking"
+      },
+      "campaigns": [
+        {
+          "serviceConfig": {
+            "name": "workshop_personalized_ranking_retail_campaign_contextual",
+            "minProvisionedTPS": 1
+          }
+        }
+      ]
+    }
+  ]
+}
