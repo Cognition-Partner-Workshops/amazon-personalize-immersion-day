@@ -98,7 +98,6 @@ class TestBucketJanitorHandler(unittest.TestCase):
 
         lambda_handler(event, self.context, self.s3_resource, self.cfn_send)
 
-        bucket.objects.all.return_value.delete.assert_not_called
         bucket.objects.all().delete.assert_called_once()
         self.cfn_send.assert_called_once_with(
             event, self.context, "SUCCESS", {'Data': {}}, "CustomResourcePhysicalID"
